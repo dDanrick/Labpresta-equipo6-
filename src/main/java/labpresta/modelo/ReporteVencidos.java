@@ -1,0 +1,29 @@
+package labpresta.modelo;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ReporteVencidos {
+
+    public List<FilaVencido> obtenerVencidos(List<Prestamo> prestamos, List<Usuario> usuarios, LocalDate hoy) {
+        List<FilaVencido> vencidos = new ArrayList<>();
+        for (Prestamo prestamo : prestamos) {
+            Usuario usuario = buscarUsuario(usuarios, prestamo.getCedulaUsuario());
+            int dias = (int) ChronoUnit.DAYS.between(prestamo.getFechaLimite(), hoy);
+            vencidos.add(new FilaVencido(prestamo.getCodigoEquipo(),
+                    usuario.getNombre(), usuario.getTelefono(), dias));
+        }
+        return vencidos;
+    }
+
+    private Usuario buscarUsuario(List<Usuario> usuarios, String cedula) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getCedula().equals(cedula)) {
+                return usuario;
+            }
+        }
+        return null;
+    }
+}
