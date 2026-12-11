@@ -11,8 +11,8 @@ public class ReporteVencidos {
         List<FilaVencido> vencidos = new ArrayList<>();
         for (Prestamo prestamo : prestamos) {
             Usuario usuario = buscarUsuario(usuarios, prestamo.getCedulaUsuario());
-                        int dias = (int) ChronoUnit.DAYS.between(prestamo.getFechaLimite(), hoy);
-            if (dias > 0) {
+            int dias = (int) ChronoUnit.DAYS.between(prestamo.getFechaLimite(), hoy);
+            if (dias > 0 && prestamo.getFechaDevolucion() == null) {
                 vencidos.add(new FilaVencido(prestamo.getCodigoEquipo(),
                         usuario.getNombre(), usuario.getTelefono(), dias));
             }
