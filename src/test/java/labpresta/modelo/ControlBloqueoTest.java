@@ -1,9 +1,4 @@
 package labpresta.modelo;
-
-/**
- *
- * @author edani
- */
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
