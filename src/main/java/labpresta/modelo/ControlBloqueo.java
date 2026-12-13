@@ -18,6 +18,6 @@ public class ControlBloqueo {
 
     private boolean esDevolucionTardia(Prestamo prestamo) {
         LocalDate devolucion = prestamo.getFechaDevolucion();
-        return devolucion != null && !devolucion.isBefore(prestamo.getFechaLimite());
+        return devolucion != null && devolucion.isAfter(prestamo.getFechaLimite());
     }
 }
