@@ -20,4 +20,13 @@ public class ControlBloqueo {
         LocalDate devolucion = prestamo.getFechaDevolucion();
         return devolucion != null && devolucion.isAfter(prestamo.getFechaLimite());
     }
+
+   
+    public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    public LocalDate fechaDesbloqueo(List<Prestamo> prestamos, String cedula) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
