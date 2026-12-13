@@ -22,11 +22,20 @@ public class ControlBloqueo {
     }
 
    
-    public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
+        return contarDevolucionesTardias(prestamos, cedula) >= 2;
     }
 
     public LocalDate fechaDesbloqueo(List<Prestamo> prestamos, String cedula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        LocalDate ultimaTardia = null;
+        for (Prestamo prestamo : prestamos) {
+            if (prestamo.getCedulaUsuario().equals(cedula) && esDevolucionTardia(prestamo)) {
+                LocalDate devolucion = prestamo.getFechaDevolucion();
+                if (ultimaTardia == null || devolucion.isAfter(ultimaTardia)) {
+                    ultimaTardia = devolucion;
+                }
+            }
+        }
+        return ultimaTardia.plusDays(7);
     }
 }
