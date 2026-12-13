@@ -101,4 +101,54 @@ public class ReporteVencidosTest {
         //Assert - Resultado esperado
         assertEquals(0, vencidos.size());
     }
+    
+        @Test
+    public void listaOrdenadaConEquipoUsuarioTelefonoYDias() {
+        //Entrada 1: lista de préstamos
+        Prestamo p1 = new Prestamo("LAP-01", "1712345678",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 11));
+        Prestamo p2 = new Prestamo("LAP-02", "1723456789",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 5));
+        Prestamo p3 = new Prestamo("PRO-01", "1734567890",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 9));
+        Prestamo p4 = new Prestamo("PRO-02", "1745678901",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 8));
+        p4.setFechaDevolucion(LocalDate.of(2026, 12, 8));
+        List<Prestamo> prestamos = List.of(p1, p2, p3, p4);
+
+        //Entrada 2: lista de usuarios
+        Usuario ana = new Usuario("1712345678", "Ana Pérez", "Estudiante", "0991112233");
+        Usuario carlos = new Usuario("1723456789", "Carlos Mena", "Estudiante", "0992223344");
+        Usuario luis = new Usuario("1734567890", "Luis Torres", "Docente", "0994445566");
+        Usuario lucia = new Usuario("1745678901", "Lucía Andrade", "Estudiante", "0993334455");
+        List<Usuario> usuarios = List.of(ana, carlos, luis, lucia);
+
+        //Entrada 3: fecha de hoy
+        LocalDate hoy = LocalDate.of(2026, 12, 12);
+
+        //Ejecutar
+        ReporteVencidos reporte = new ReporteVencidos();
+        List<FilaVencido> vencidos = reporte.obtenerVencidos(prestamos, usuarios, hoy);
+
+        //Resultado esperado: del más al menos atrasado, sin PRO-02 (ya devuelto)
+        assertEquals(3, vencidos.size());
+
+        FilaVencido primera = vencidos.get(0);
+        assertEquals("LAP-02", primera.getCodigoEquipo());
+        assertEquals("Carlos Mena", primera.getNombreUsuario());
+        assertEquals("0992223344", primera.getTelefono());
+        assertEquals(7, primera.getDiasAtraso());
+
+        FilaVencido segunda = vencidos.get(1);
+        assertEquals("PRO-01", segunda.getCodigoEquipo());
+        assertEquals("Luis Torres", segunda.getNombreUsuario());
+        assertEquals("0994445566", segunda.getTelefono());
+        assertEquals(3, segunda.getDiasAtraso());
+
+        FilaVencido tercera = vencidos.get(2);
+        assertEquals("LAP-01", tercera.getCodigoEquipo());
+        assertEquals("Ana Pérez", tercera.getNombreUsuario());
+        assertEquals("0991112233", tercera.getTelefono());
+        assertEquals(1, tercera.getDiasAtraso());
+    }
 }
