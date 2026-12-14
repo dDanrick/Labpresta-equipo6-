@@ -21,8 +21,15 @@ public class ReporteVencidos {
         vencidos.sort(Comparator.comparingInt(FilaVencido::getDiasAtraso).reversed());
         return vencidos;
     }
-    
-     private boolean estaVencido(Prestamo prestamo, int dias) {
+
+    public String obtenerMensaje(List<FilaVencido> vencidos) {
+        if (vencidos.isEmpty()) {
+            return "No hay préstamos vencidos";
+        }
+        return "";
+    }
+
+    private boolean estaVencido(Prestamo prestamo, int dias) {
         return dias > 0 && prestamo.getFechaDevolucion() == null;
     }
 
@@ -33,9 +40,5 @@ public class ReporteVencidos {
             }
         }
         return null;
-    }
-
-    String obtenerMensaje(List<FilaVencido> vencidos) {
-        throw new UnsupportedOperationException("Not supported yet.");
     }
 }
