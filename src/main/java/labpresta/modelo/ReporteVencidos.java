@@ -11,11 +11,8 @@ public class ReporteVencidos {
     public List<FilaVencido> obtenerVencidos(List<Prestamo> prestamos, List<Usuario> usuarios, LocalDate hoy) {
         List<FilaVencido> vencidos = new ArrayList<>();
         for (Prestamo prestamo : prestamos) {
-            Usuario usuario = buscarUsuario(usuarios, prestamo.getCedulaUsuario());
-            int dias = (int) ChronoUnit.DAYS.between(prestamo.getFechaLimite(), hoy);
-            if (estaVencido(prestamo, dias)) {
-                vencidos.add(new FilaVencido(prestamo.getCodigoEquipo(),
-                        usuario.getNombre(), usuario.getTelefono(), dias));
+             if (estaVencido(prestamo, hoy)) {
+                vencidos.add(crearFila(prestamo, usuarios, hoy));
             }
         }
         vencidos.sort(Comparator.comparingInt(FilaVencido::getDiasAtraso).reversed());
@@ -23,14 +20,18 @@ public class ReporteVencidos {
     }
 
     public String obtenerMensaje(List<FilaVencido> vencidos) {
-        if (vencidos.isEmpty()) {
-            return "No hay préstamos vencidos";
-        }
-        return "";
+        return vencidos.isEmpty() ? "No hay préstamos vencidos" : "";
     }
 
-    private boolean estaVencido(Prestamo prestamo, int dias) {
-        return dias > 0 && prestamo.getFechaDevolucion() == null;
+    private boolean estaVencido(Prestamo prestamo, LocalDate hoy) {
+        return prestamo.estaActivo() && prestamo.getFechaLimite().isBefore(hoy);
+    }
+    
+    private FilaVencido crearFila(Prestamo prestamo, List<Usuario> usuarios, LocalDate hoy) {
+        Usuario usuario = buscarUsuario(usuarios, prestamo.getCedulaUsuario());
+        int diasAtraso = (int) ChronoUnit.DAYS.between(prestamo.getFechaLimite(), hoy);
+        return new FilaVencido(prestamo.getCodigoEquipo(),
+                usuario.getNombre(), usuario.getTelefono(), diasAtraso);
     }
 
     private Usuario buscarUsuario(List<Usuario> usuarios, String cedula) {
