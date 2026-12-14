@@ -56,7 +56,7 @@ public class ReporteVencidosTest {
         assertEquals(0, vencidos.size());
     }
     
-        @Test
+    @Test
     public void prestamoDevueltoTardeNoApareceEnVencidos() {
         //Entrada 1: lista de préstamos
         Prestamo p1 = new Prestamo("LAP-01", "1712345678",
@@ -102,7 +102,7 @@ public class ReporteVencidosTest {
         assertEquals(0, vencidos.size());
     }
     
-        @Test
+    @Test
     public void listaOrdenadaConEquipoUsuarioTelefonoYDias() {
         //Entrada 1: lista de préstamos
         Prestamo p1 = new Prestamo("LAP-01", "1712345678",
@@ -150,5 +150,33 @@ public class ReporteVencidosTest {
         assertEquals("Ana Pérez", tercera.getNombreUsuario());
         assertEquals("0991112233", tercera.getTelefono());
         assertEquals(1, tercera.getDiasAtraso());
+    }
+    
+    @Test
+    public void noHayPrestamosVencidos() {
+        //Arrange - Entrada 1: lista de préstamos
+        Prestamo p1 = new Prestamo("LAP-01", "1712345678",
+                LocalDate.of(2026, 12, 9), LocalDate.of(2026, 12, 10));
+        p1.setFechaDevolucion(LocalDate.of(2026, 12, 9));
+        Prestamo p2 = new Prestamo("PRO-01", "1734567890",
+                LocalDate.of(2026, 12, 11), LocalDate.of(2026, 12, 14));
+        List<Prestamo> prestamos = List.of(p1, p2);
+
+        //Arrange - Entrada 2: lista de usuarios
+        Usuario ana = new Usuario("1712345678", "Ana Pérez", "Estudiante", "0991112233");
+        Usuario luis = new Usuario("1734567890", "Luis Torres", "Docente", "0994445566");
+        List<Usuario> usuarios = List.of(ana, luis);
+
+        //Arrange - Entrada 3: fecha de hoy
+        LocalDate hoy = LocalDate.of(2026, 12, 12);
+
+        //Act - Ejecutar
+        ReporteVencidos reporte = new ReporteVencidos();
+        List<FilaVencido> vencidos = reporte.obtenerVencidos(prestamos, usuarios, hoy);
+        String mensaje = reporte.obtenerMensaje(vencidos);
+
+        //Assert - Resultado esperado: lista vacía y mensaje
+        assertTrue(vencidos.isEmpty());
+        assertEquals("No hay préstamos vencidos", mensaje);
     }
 }

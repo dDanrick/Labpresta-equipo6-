@@ -32,4 +32,8 @@ public class ReporteVencidos {
         }
         return null;
     }
+
+    String obtenerMensaje(List<FilaVencido> vencidos) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
