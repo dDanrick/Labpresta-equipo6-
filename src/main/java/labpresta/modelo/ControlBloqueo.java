@@ -21,9 +21,9 @@ public class ControlBloqueo {
         return devolucion != null && devolucion.isAfter(prestamo.getFechaLimite());
     }
 
-   
-        public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
-        return contarDevolucionesTardias(prestamos, cedula) >= 2;
+    public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
+        return contarDevolucionesTardias(prestamos, cedula) >= 2
+                && fecha.isBefore(fechaDesbloqueo(prestamos, cedula));
     }
 
     public LocalDate fechaDesbloqueo(List<Prestamo> prestamos, String cedula) {
