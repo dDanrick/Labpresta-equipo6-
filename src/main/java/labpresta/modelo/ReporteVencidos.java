@@ -3,6 +3,7 @@ package labpresta.modelo;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class ReporteVencidos {
@@ -17,6 +18,7 @@ public class ReporteVencidos {
                         usuario.getNombre(), usuario.getTelefono(), dias));
             }
         }
+        vencidos.sort(Comparator.comparingInt(FilaVencido::getDiasAtraso).reversed());
         return vencidos;
     }
     
