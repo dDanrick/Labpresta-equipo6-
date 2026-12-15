@@ -19,6 +19,7 @@ import labpresta.modelo.Usuario;
 import java.time.format.DateTimeFormatter;
 import javafx.scene.control.DatePicker;
 import javafx.util.StringConverter;
+import javafx.scene.control.TableRow;
 
 public class DevolucionController {
     
@@ -53,7 +54,19 @@ public class DevolucionController {
         colNombre.setCellValueFactory(d -> new SimpleStringProperty(nombreDe(d.getValue().getCedulaUsuario())));
         colFechaPrestamo.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getFechaPrestamo())));
         colFechaLimite.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getFechaLimite())));
-        tablaPrestamos.setPlaceholder(new Label("No hay préstamos activos."));
+        tablaPrestamos.setRowFactory(tabla -> new TableRow<Prestamo>() {
+            @Override
+            protected void updateItem(Prestamo prestamo, boolean vacio) {
+                super.updateItem(prestamo, vacio);
+                getStyleClass().remove("fila-atrasada");
+                if (!vacio && prestamo != null && estaAtrasado(prestamo)) {
+                    getStyleClass().add("fila-atrasada");
+                }
+            }
+        });
+
+        // Al cambiar la fecha de devolución, se vuelve a evaluar qué filas están atrasadas.
+        dpFecha.valueProperty().addListener((obs, anterior, nueva) -> tablaPrestamos.refresh());
         
         dpFecha.setValue(LocalDate.now());
         dpFecha.setConverter(new StringConverter<LocalDate>() {
@@ -142,6 +155,11 @@ public class DevolucionController {
             }
         }
         return "(no registrado)";
+    }
+    
+    private boolean estaAtrasado(Prestamo prestamo) {
+        LocalDate fecha = dpFecha.getValue() != null ? dpFecha.getValue() : LocalDate.now();
+        return prestamo.getFechaLimite().isBefore(fecha);
     }
 }
 

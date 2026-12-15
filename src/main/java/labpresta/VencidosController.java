@@ -15,6 +15,7 @@ import labpresta.modelo.FilaVencido;
 import labpresta.modelo.Prestamo;
 import labpresta.modelo.ReporteVencidos;
 import labpresta.modelo.Usuario;
+import javafx.scene.control.TableCell;
 
 public class VencidosController {
     @FXML private DatePicker dpHoy;
@@ -35,6 +36,19 @@ public class VencidosController {
         colUsuario.setCellValueFactory(new PropertyValueFactory<>("nombreUsuario"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colDias.setCellValueFactory(new PropertyValueFactory<>("diasAtraso"));
+        colDias.setCellFactory(columna -> new TableCell<FilaVencido, Integer>() {
+            @Override
+            protected void updateItem(Integer dias, boolean vacio) {
+                super.updateItem(dias, vacio);
+                if (vacio || dias == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(String.valueOf(dias));
+                    setStyle("-fx-text-fill: #C62828; -fx-font-weight: bold;");
+                }
+            }
+        });
         dpHoy.setValue(LocalDate.now()); // por defecto, la fecha de hoy; se puede cambiar
     }
 

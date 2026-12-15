@@ -78,3 +78,18 @@
     -fx-text-fill: #8a97a8;
     -fx-padding: -12 0 4 0;
 }
+.fila-atrasada {
+    -fx-background-color: #FFCDD2;
+    -fx-text-background-color: #B71C1C;
+}
+.fila-atrasada:selected {
+    -fx-background-color: #EF9A9A;
+}
+.table-row-cell.fila-atrasada {
+    -fx-background: #FFCDD2;
+    -fx-background-color: -fx-table-cell-border-color, -fx-background;
+    -fx-text-background-color: #B71C1C;
+}
+.table-row-cell.fila-atrasada:selected {
+    -fx-background: #EF9A9A;
+}
