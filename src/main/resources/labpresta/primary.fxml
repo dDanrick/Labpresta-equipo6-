@@ -32,6 +32,7 @@
             <Menu text="Préstamos">
                 <MenuItem text="Nuevo préstamo" onAction="#abrirNuevoPrestamo"/>
                 <MenuItem text="Registrar devolución" onAction="#abrirDevolucion"/>
+                <MenuItem text="Préstamos vencidos" onAction="#abrirVencidos" />
             </Menu>
             <Menu text="Ayuda">
                 <MenuItem text="Acerca de" onAction="#acercaDe"/>

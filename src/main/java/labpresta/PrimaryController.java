@@ -18,6 +18,7 @@ import javafx.scene.Parent;
 import labpresta.modelo.Equipo;
 import labpresta.modelo.Usuario;
 import labpresta.datos.UsuarioCSV;
+import labpresta.datos.PrestamoCSV;
 
 public class PrimaryController {
 
@@ -46,7 +47,6 @@ public class PrimaryController {
         }
     }
     
-
     @FXML
     private void abrirUsuarios() {
         try {
@@ -61,6 +61,21 @@ public class PrimaryController {
             lblEstado.setText("Error: " + e.getMessage());
         }
     }
+    
+    @FXML
+private void abrirVencidos() {
+    try {
+        FXMLLoader loader = new FXMLLoader(PrimaryController.class.getResource("VencidosFormulario.fxml"));
+        Parent pantalla = loader.load();
+        VencidosController controlador = loader.getController();
+        controlador.setDatos(new PrestamoCSV().cargar(), new UsuarioCSV().cargar());
+        raiz.setCenter(pantalla);
+        lblEstado.setText("Préstamos vencidos");
+    } catch (Exception e) {
+        e.printStackTrace();
+        lblEstado.setText("Error: " + e.getMessage());
+    }
+}
 
     @FXML
     private void abrirNuevoPrestamo() {
