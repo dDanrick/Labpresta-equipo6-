@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class ControlBloqueo {
-    
-private static final int TARDIAS_PARA_BLOQUEAR = 2;
-private static final int DIAS_DE_BLOQUEO = 7;
+
+    private static final int TARDIAS_PARA_BLOQUEAR = 2;
+    private static final int DIAS_DE_BLOQUEO = 7;
 
     public int contarDevolucionesTardias(List<Prestamo> prestamos, String cedula) {
         int tardias = 0;
@@ -25,7 +25,7 @@ private static final int DIAS_DE_BLOQUEO = 7;
     }
 
     public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
-                return contarDevolucionesTardias(prestamos, cedula) >= TARDIAS_PARA_BLOQUEAR
+        return contarDevolucionesTardias(prestamos, cedula) >= TARDIAS_PARA_BLOQUEAR
                 && fecha.isBefore(fechaDesbloqueo(prestamos, cedula));
     }
 
@@ -40,5 +40,11 @@ private static final int DIAS_DE_BLOQUEO = 7;
             }
         }
         return ultimaTardia.plusDays(DIAS_DE_BLOQUEO);
+    }
+
+    // Método vacío para que el proyecto compile.
+    // La lógica la escribe Génesis en la tarjeta HU-C5 · CP-06 · Código.
+    public String mensajeBloqueo(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }
