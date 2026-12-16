@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class ControlBloqueo {
+    
+private static final int TARDIAS_PARA_BLOQUEAR = 2;
+private static final int DIAS_DE_BLOQUEO = 7;
 
     public int contarDevolucionesTardias(List<Prestamo> prestamos, String cedula) {
         int tardias = 0;
@@ -22,7 +25,7 @@ public class ControlBloqueo {
     }
 
     public boolean estaBloqueado(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
-        return contarDevolucionesTardias(prestamos, cedula) >= 2
+                return contarDevolucionesTardias(prestamos, cedula) >= TARDIAS_PARA_BLOQUEAR
                 && fecha.isBefore(fechaDesbloqueo(prestamos, cedula));
     }
 
@@ -36,6 +39,6 @@ public class ControlBloqueo {
                 }
             }
         }
-        return ultimaTardia.plusDays(7);
+        return ultimaTardia.plusDays(DIAS_DE_BLOQUEO);
     }
 }
