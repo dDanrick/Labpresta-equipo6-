@@ -96,4 +96,29 @@ public class ControlBloqueoTest {
         //Resultado esperado: no bloqueado, el bloqueo terminó el 17/12/2026
         assertFalse(bloqueado);
     }
+    
+    @Test
+    public void unaSolaDevolucionTardiaNoBloquea() {
+        //Entrada 1: lista de préstamos del usuario
+        Prestamo p1 = new Prestamo("LAP-01", "1712345678",
+                LocalDate.of(2026, 12, 5), LocalDate.of(2026, 12, 6));
+        p1.setFechaDevolucion(LocalDate.of(2026, 12, 7));
+        Prestamo p2 = new Prestamo("PRO-01", "1712345678",
+                LocalDate.of(2026, 12, 7), LocalDate.of(2026, 12, 8));
+        p2.setFechaDevolucion(LocalDate.of(2026, 12, 8));
+        List<Prestamo> prestamos = List.of(p1, p2);
+
+        //Entrada 2: usuario (Ana Pérez)
+        String cedula = "1712345678";
+
+        //Entrada 3: fecha del préstamo
+        LocalDate fechaPrestamo = LocalDate.of(2026, 12, 9);
+
+        //Ejecutar
+        ControlBloqueo control = new ControlBloqueo();
+        boolean bloqueado = control.estaBloqueado(prestamos, cedula, fechaPrestamo);
+
+        //Resultado esperado: no bloqueado, el préstamo se registra
+        assertFalse(bloqueado);
+    }
 }
