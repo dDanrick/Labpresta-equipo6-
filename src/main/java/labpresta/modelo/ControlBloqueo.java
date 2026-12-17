@@ -1,6 +1,7 @@
 package labpresta.modelo;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class ControlBloqueo {
@@ -42,9 +43,10 @@ public class ControlBloqueo {
         return ultimaTardia.plusDays(DIAS_DE_BLOQUEO);
     }
 
-    // Método vacío para que el proyecto compile.
-    // La lógica la escribe Génesis en la tarjeta HU-C5 · CP-06 · Código.
     public String mensajeBloqueo(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        int tardias = contarDevolucionesTardias(prestamos, cedula);
+        LocalDate desbloqueo = fechaDesbloqueo(prestamos, cedula);
+        return "Tiene " + tardias + " devoluciones tardías. Podrá volver a pedir desde el "
+                + desbloqueo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     }
 }
