@@ -145,4 +145,26 @@ public class ControlBloqueoTest {
         //Resultado esperado: motivo y fecha desde la que puede volver a pedir
         assertEquals("Tiene 2 devoluciones tardías. Podrá volver a pedir desde el 17/12/2026", mensaje);
     }
+    
+        @Test
+    public void usuarioSinAtrasos() {
+        //Entrada 1: lista de préstamos del usuario
+        List<Prestamo> prestamos = List.of();
+
+        //Entrada 2: usuario (Lucía Andrade) y equipo (PRO-01, Disponible)
+        Usuario lucia = new Usuario("1745678901", "Lucía Andrade", "Estudiante", "0993334455");
+        Equipo equipo = new Equipo("PRO-01", "Proyector", "Proyector del laboratorio");
+
+        //Entrada 3: fecha del préstamo
+        LocalDate fecha = LocalDate.of(2026, 12, 16);
+
+        //Ejecutar
+        ControlBloqueo control = new ControlBloqueo();
+        Prestamo prestamo = control.registrarPrestamo(prestamos, lucia, equipo, fecha);
+
+        //Resultado esperado: se registra, límite 17/12/2026 y PRO-01 pasa a Prestado
+        assertNotNull(prestamo);
+        assertEquals(LocalDate.of(2026, 12, 17), prestamo.getFechaLimite());
+        assertEquals("Prestado", equipo.getEstado());
+    }
 }

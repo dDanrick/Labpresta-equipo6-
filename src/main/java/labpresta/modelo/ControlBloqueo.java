@@ -49,4 +49,8 @@ public class ControlBloqueo {
         return "Tiene " + tardias + " devoluciones tardías. Podrá volver a pedir desde el "
                 + desbloqueo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     }
+
+    Prestamo registrarPrestamo(List<Prestamo> prestamos, Usuario lucia, Equipo equipo, LocalDate fecha) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
