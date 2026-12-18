@@ -42,15 +42,20 @@ public class ControlBloqueo {
         }
         return ultimaTardia.plusDays(DIAS_DE_BLOQUEO);
     }
+    
+    public Prestamo registrarPrestamo(List<Prestamo> prestamos, Usuario usuario,
+                                      Equipo equipo, LocalDate fecha) {
+        int dias = usuario.esDocente() ? 3 : 1;
+        Prestamo prestamo = new Prestamo(equipo.getCodigo(), usuario.getCedula(),
+                fecha, fecha.plusDays(dias));
+        equipo.marcarPrestado();
+        return prestamo;
+    }
 
     public String mensajeBloqueo(List<Prestamo> prestamos, String cedula, LocalDate fecha) {
         int tardias = contarDevolucionesTardias(prestamos, cedula);
         LocalDate desbloqueo = fechaDesbloqueo(prestamos, cedula);
         return "Tiene " + tardias + " devoluciones tardías. Podrá volver a pedir desde el "
                 + desbloqueo.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-    }
-
-    Prestamo registrarPrestamo(List<Prestamo> prestamos, Usuario lucia, Equipo equipo, LocalDate fecha) {
-        throw new UnsupportedOperationException("Not supported yet.");
     }
 }
