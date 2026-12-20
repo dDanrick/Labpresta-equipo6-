@@ -1,10 +1,10 @@
 codigo;tipo;descripcion;estado
-LAP-01;Laptop;Dell Latitude 5420;Prestado
-LAP-02;Laptop;HP ProBook 450;Prestado
-LAP-03;Laptop;Lenovo ThinkPad E14;En mantenimiento
-PRO-01;Proyector;Epson PowerLite X49;Disponible
-PRO-02;Proyector;BenQ MS560;Disponible
-ARD-01;Kit Arduino;Arduino Uno R3 con sensores;Disponible
-ARD-02;Kit Arduino;Arduino Mega 2560;Disponible
-OTR-01;Otro;Cable HDMI de 3 m;Disponible
-PRU-01;Otro;Caso de prueba;Disponible
+LAP-01;Laptop;Lenovo ThinkPad E14 - cargador;Prestado
+LAP-02;Laptop;HP ProBook 440 G9 - cargador;Disponible
+LAP-03;Laptop;Dell Latitude 5420 - cargador;Disponible
+LAP-04;Laptop;Lenovo IdeaPad 3 - cargador;Prestado
+LAP-05;Laptop;ASUS VivoBook 15 - cargador;En mantenimiento
+PRO-01;Proyector;Epson EB-X41 - cable poder;Prestado
+PRO-02;Proyector;BenQ MW560 - cable HDMI;Disponible
+PRO-03;Proyector;ViewSonic PA503S - cable VGA;Disponible
+ARD-01;Kit Arduino;Arduino Uno R3 - cable USB;Prestado
