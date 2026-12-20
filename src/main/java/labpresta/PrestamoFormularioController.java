@@ -67,30 +67,18 @@ public class PrestamoFormularioController {
     private void guardar() {
         Usuario usuario = cmbUsuario.getValue();
         Equipo equipo = cmbEquipo.getValue();
-     
         LocalDate fecha = dpFecha.getConverter().fromString(dpFecha.getEditor().getText());
+        
+        PrestamoCSV archivo = new PrestamoCSV();
+        List<Prestamo> prestamos = archivo.cargar();
 
-        if (usuario == null) {
-            lblMensaje.setText("Seleccione el usuario");
-            return;
-        }
-
-        String error = ValidadorPrestamo.validarEquipoDisponible(equipo);
+        String error = ValidadorPrestamo.validarPrestamo(usuario, equipo, fecha, prestamos);
         if (error != null) {
             lblMensaje.setText(error);
             return;
         }
-        if (fecha == null) {
-            lblMensaje.setText("Ingrese una fecha válida (dd/MM/yyyy)");
-            return;
-        }
 
-  
         LocalDate limite = usuario.esDocente() ? fecha.plusDays(3) : fecha.plusDays(1);
-
-
-        PrestamoCSV archivo = new PrestamoCSV();
-        List<Prestamo> prestamos = archivo.cargar();
         prestamos.add(new Prestamo(equipo.getCodigo(), usuario.getCedula(), fecha, limite));
 
         if (!archivo.guardar(prestamos)) {
