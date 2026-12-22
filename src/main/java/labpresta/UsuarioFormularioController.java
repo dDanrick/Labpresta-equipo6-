@@ -10,7 +10,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import labpresta.modelo.Usuario;
 import labpresta.modelo.ValidadorUsuario;
-import labpresta.datos.UsuarioCSV; 
+import labpresta.datos.UsuarioCSV;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -31,7 +31,7 @@ public class UsuarioFormularioController {
 
     @FXML private TextField txtBuscar;
 
-   
+
     private List<Usuario> usuarios = new ArrayList<>();
 
     public void setUsuarios(List<Usuario> usuarios) {
@@ -54,19 +54,31 @@ public class UsuarioFormularioController {
                 txtTelefono.getText(), usuarios);
 
         if (error != null) {
-            lblMensaje.setText(error);
+            mostrarError(error);
             return;
         }
 
         usuarios.add(new Usuario(txtCedula.getText(), txtNombre.getText(),
                 cmbTipo.getValue(), txtTelefono.getText()));
-                     if (!new UsuarioCSV().guardar(usuarios)) {
-            lblMensaje.setText("No se pudo guardar el archivo usuarios.csv");
+        if (!new UsuarioCSV().guardar(usuarios)) {
+            mostrarError("No se pudo guardar el archivo usuarios.csv.");
             return;
         }
         refrescarLista();
-        lblMensaje.setText("Usuario guardado correctamente");
+        mostrarExito("Usuario guardado correctamente.");
         limpiar();
+    }
+
+    // HU-C2 · Mensajes de error en rojo, indicando que no se registró
+    private void mostrarError(String texto) {
+        lblMensaje.setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
+        lblMensaje.setText(texto + " El usuario no se registró.");
+    }
+
+    // HU-C2 · Mensaje de éxito en verde
+    private void mostrarExito(String texto) {
+        lblMensaje.setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold;");
+        lblMensaje.setText(texto);
     }
 
 
@@ -79,7 +91,7 @@ public class UsuarioFormularioController {
                 resultado.add(usuario);
             }
         }
-                // HU-C2 · Columnas de la tabla de usuarios
+        // HU-C2 · Columnas de la tabla de usuarios
         colCedula.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCedula()));
         colNombre.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getNombre()));
         colTipo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTipo()));
