@@ -22,7 +22,7 @@ import javafx.util.StringConverter;
 import javafx.scene.control.TableRow;
 
 public class DevolucionController {
-    
+
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @FXML private TableView<Prestamo> tablaPrestamos;
@@ -67,7 +67,7 @@ public class DevolucionController {
 
         // Al cambiar la fecha de devolución, se vuelve a evaluar qué filas están atrasadas.
         dpFecha.valueProperty().addListener((obs, anterior, nueva) -> tablaPrestamos.refresh());
-        
+
         dpFecha.setValue(LocalDate.now());
         dpFecha.setConverter(new StringConverter<LocalDate>() {
             @Override
@@ -90,17 +90,17 @@ public class DevolucionController {
     private void registrarDevolucion() {
         Prestamo seleccionado = tablaPrestamos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
-            lblMensaje.setText("Seleccione un préstamo de la tabla.");
+            mostrarMensaje("Seleccione un préstamo de la tabla.");
             return;
         }
 
         LocalDate fecha = dpFecha.getValue();
         if (fecha == null) {
-            lblMensaje.setText("Ingrese una fecha válida (dd/MM/yyyy).");
+            mostrarMensaje("Ingrese una fecha válida (dd/MM/yyyy).");
             return;
         }
         if (fecha.isBefore(seleccionado.getFechaPrestamo())) {
-            lblMensaje.setText("La fecha de devolución no puede ser anterior a la del préstamo.");
+            mostrarError("La fecha de devolución no puede ser anterior a la del préstamo. La devolución no se registró.");
             return;
         }
 
@@ -113,19 +113,31 @@ public class DevolucionController {
 
         if (!archivoPrestamos.guardar(prestamos)) {
             seleccionado.setFechaDevolucion(null);
-            lblMensaje.setText("No se pudo guardar prestamos.csv");
+            mostrarError("No se pudo guardar prestamos.csv. La devolución no se registró.");
             return;
         }
         try {
             ArchivoEquipos.guardar(equipos);
         } catch (IOException e) {
-            lblMensaje.setText("Devolución guardada, pero no se pudo actualizar equipos.csv");
+            mostrarMensaje("Devolución guardada, pero no se pudo actualizar equipos.csv.");
             actualizarTabla();
             return;
         }
 
         actualizarTabla();
-        lblMensaje.setText("Devolución registrada");
+        mostrarMensaje("Devolución registrada.");
+    }
+
+    // Mensaje en color normal
+    private void mostrarMensaje(String texto) {
+        lblMensaje.setStyle("");
+        lblMensaje.setText(texto);
+    }
+
+    // HU-C3 · Mensaje en rojo cuando la devolución no se registra
+    private void mostrarError(String texto) {
+        lblMensaje.setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
+        lblMensaje.setText(texto);
     }
 
     /** Muestra solo los préstamos que no se han devuelto. */
@@ -156,10 +168,9 @@ public class DevolucionController {
         }
         return "(no registrado)";
     }
-    
+
     private boolean estaAtrasado(Prestamo prestamo) {
         LocalDate fecha = dpFecha.getValue() != null ? dpFecha.getValue() : LocalDate.now();
         return prestamo.getFechaLimite().isBefore(fecha);
     }
 }
-
