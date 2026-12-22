@@ -20,7 +20,7 @@ public class EquipoFormularioController {
     @FXML private TextField txtDescripcion;
     @FXML private Label lblMensaje;
 
- 
+
     @FXML private TableView<Equipo> tablaEquipos;
     @FXML private TableColumn<Equipo, String> colCodigo;
     @FXML private TableColumn<Equipo, String> colTipo;
@@ -51,7 +51,12 @@ public class EquipoFormularioController {
                 txtCodigo.getText(), cmbTipo.getValue(), txtDescripcion.getText(), equipos);
 
         if (error != null) {
-            mostrarMensaje(error);
+            // HU-C1 · Código repetido: en rojo; campos vacíos: color normal
+            if (ValidadorEquipo.existeCodigo(txtCodigo.getText(), equipos)) {
+                mostrarError(error + " El equipo no se registró.");
+            } else {
+                mostrarMensaje(error);
+            }
             return;
         }
 
@@ -76,7 +81,15 @@ public class EquipoFormularioController {
         cmbTipo.setValue(null);
     }
 
+    // Mensaje en color normal
     private void mostrarMensaje(String texto) {
+        lblMensaje.setStyle("");
+        lblMensaje.setText(texto);
+    }
+
+    // HU-C1 · Mensaje en rojo cuando el equipo no se registra
+    private void mostrarError(String texto) {
+        lblMensaje.setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
         lblMensaje.setText(texto);
     }
 
@@ -108,7 +121,7 @@ public class EquipoFormularioController {
         new Alert(Alert.AlertType.WARNING, texto).showAndWait();
     }
 
-    
+
     private void guardarEnArchivo() {
         try {
             ArchivoEquipos.guardar(equipos);
