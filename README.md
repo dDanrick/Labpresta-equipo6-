@@ -9,19 +9,22 @@
 **Tablero de Trello:** https://trello.com/invite/b/6aff97bab309f1902bddacc1/ATTIdc84f10527a069fbb3cc73dc34173f110E83F90A/lebpresta
 
 ## Descripción
-LabPresta es una aplicación de escritorio en Java que reemplaza la hoja de papel con la que la Lcda. Torres controla el laboratorio de computación. Permite registrar los equipos (laptops, proyectores, kits de Arduino) y a los usuarios (estudiantes y docentes), prestar y recibir equipos, y saber en todo momento dónde está cada uno.
+LabPresta es una aplicación de escritorio en Java que reemplaza la hoja de papel con la que la Lcda. Torres controla el laboratorio de computación. Permite registrar los equipos (laptops, proyectores, kits de Arduino) y a los usuarios (estudiantes y docentes), prestar y recibir equipos, saber en todo momento dónde está cada uno, ver los préstamos vencidos y bloquear a quienes se atrasan seguido.
 
 ## Integrantes
-| Integrante | Rol | Usuario de GitHub |
-|---|---|---|
-| Ing. Marcela Mosquera | Product Owner |  |
-| Josselyn Pauta | Scrum Master | @Jose-Pau2307 |
-| Valeria Zapata | Desarrolladora | @Vaalxl |
-| Génesis Tufiño | Desarrolladora | @Genetb10|
-| Daniel Hidalgo | Desarrollador | @dDanrick |
+| Integrante | Rol sprint 1 | Rol sprint 2 | Usuario de GitHub |
+|---|---|---|---|
+| Ing. Marcela Mosquera | Product Owner | Product Owner |  |
+| Josselyn Pauta | Scrum Master | Desarrolladora | @Jose-Pau2307 |
+| Valeria Zapata | Desarrolladora | Scrum Master | @Vaalxl |
+| Génesis Tufiño | Desarrolladora | Desarrolladora | @Genetb10 |
+| Daniel Hidalgo | Desarrollador | Desarrollador | @dDanrick |
 
 ## Objetivo del sprint 1
 Que la Lcda. Torres pueda registrar sus equipos y usuarios, prestar y recibir equipos, y saber en todo momento dónde está cada uno.
+
+## Objetivo del sprint 2
+Que la Lcda. Torres pueda ver los préstamos vencidos con sus días de atraso y que el sistema no preste equipos a quien se atrasa seguido.
 
 ## Épicas y features
 | ID | Épica / Feature | Historia |
@@ -31,7 +34,7 @@ Que la Lcda. Torres pueda registrar sus equipos y usuarios, prestar y recibir eq
 | F1.2 | Registro y búsqueda de usuarios | HU-C2 |
 | E2 | Control de préstamos | |
 | F2.1 | Préstamo y devolución de equipos | HU-C3 |
-| F2.2 | Seguimiento de préstamos vencidos y atrasados | Próximo sprint |
+| F2.2 | Seguimiento de préstamos vencidos y atrasados | HU-C4, HU-C5 |
 
 ## Historias del Sprint 1
 | Código | Historia | Talla | N.º de tareas |
@@ -58,6 +61,27 @@ Como encargada del laboratorio, quiero registrar cada préstamo y cada devoluci�
 - CA2. Si intento prestar un equipo Prestado o En mantenimiento, aparece un mensaje y el préstamo no se registra.
 - CA3. Al devolver, elijo un préstamo activo de la lista; se guarda la fecha de devolución y el equipo vuelve a Disponible.
 
+## Historias del Sprint 2
+| Código | Historia | N.º de casos de prueba |
+|---|---|---|
+| HU-C4 | Préstamos vencidos | 6 |
+| HU-C5 | Bloqueo por atrasos | 7 |
+
+### HU-C4 · Préstamos vencidos
+Como encargada del laboratorio, quiero ver los préstamos vencidos con sus días de atraso para llamar a quienes no han devuelto los equipos.
+- CA1. Un préstamo está vencido si no se ha devuelto y su fecha límite es anterior a hoy; se muestran sus días de atraso.
+- CA2. Si la fecha límite es hoy, el préstamo todavía no está vencido.
+- CA3. Un préstamo devuelto nunca aparece, aunque se haya devuelto tarde.
+- CA4. La lista muestra equipo, usuario, teléfono y días de atraso, del más al menos atrasado; si no hay vencidos, aparece "No hay préstamos vencidos".
+
+### HU-C5 · Bloqueo por atrasos
+Como encargada del laboratorio, quiero que el sistema no preste equipos a quien se atrasa seguido para que los equipos vuelvan a tiempo.
+- CA1. Una devolución es tardía si se hizo después de la fecha límite.
+- CA2. Con 2 o más devoluciones tardías, el usuario queda bloqueado 7 días desde la última.
+- CA3. Con una sola devolución tardía no hay bloqueo.
+- CA4. Al intentar prestarle a un usuario bloqueado, aparece el motivo y la fecha desde la que puede volver a pedir, y el préstamo no se registra.
+- CA5. Los préstamos y devoluciones de los demás usuarios siguen funcionando igual que en el sprint 1.
+
 ## Reglas del negocio
 - El código del equipo y la cédula del usuario son únicos.
 - Tipos de equipo: Laptop, Proyector, Kit Arduino u Otro. Tipos de usuario: Estudiante o Docente.
@@ -65,8 +89,9 @@ Como encargada del laboratorio, quiero registrar cada préstamo y cada devoluci�
 - Solo se prestan equipos Disponibles. Al prestarlo pasa a Prestado y al devolverlo vuelve a Disponible.
 - La fecha del préstamo es editable.
 - La fecha límite se calcula sola: 1 día después del préstamo para estudiantes y 3 días para docentes.
-- Un préstamo está **vencido** si no se ha devuelto y su fecha límite ya pasó (próximo sprint).
-- Un préstamo está **atrasado** si se devolvió después de su fecha límite (próximo sprint).
+- Un préstamo está **vencido** si no se ha devuelto y su fecha límite ya pasó.
+- Un préstamo está **atrasado** si se devolvió después de su fecha límite.
+- Un usuario con 2 o más devoluciones atrasadas queda **bloqueado** 7 días desde la última devolución atrasada.
 
 ## Definición de Hecho
 - Funciona desde el `.jar`, no solo desde el IDE.
@@ -74,10 +99,13 @@ Como encargada del laboratorio, quiero registrar cada préstamo y cada devoluci�
 - No se cae con campos vacíos o datos inválidos.
 - Fue probada por otro integrante.
 - Está subida al repositorio.
+- Toda la lógica nueva se desarrolla con TDD: primero el test, después el código.
+- Cada criterio de aceptación tiene al menos un test en JUnit, y todos los tests del proyecto pasan.
 
 ## Tecnologías
 - Java 11 con JavaFX 13 (FXML)
 - Maven (proyecto creado en NetBeans)
+- JUnit 5 para las pruebas unitarias
 - Persistencia en archivos CSV, sin base de datos
 
 ## Cómo ejecutar la aplicación
@@ -101,13 +129,22 @@ La aplicación abre con los datos de prueba de la carpeta `data` (`equipos.csv`,
 2. Ejecutar con **Run** (usa `javafx:run`, clase `labpresta.App`).
 3. Para generar el `.jar`: **Clean and Build**. Queda en `target/LabPresta-1.0-SNAPSHOT.jar` (clase principal `labpresta.Launcher`).
 
+### Ejecutar los tests
+- En NetBeans: clic derecho sobre el proyecto → **Test** (Alt + F6). El resultado aparece en la ventana **Test Results**.
+- Desde la consola:
+   ```
+   mvn test
+   ```
+
 ## Estructura del repositorio
 ```
 Labpresta-equipo6-/
 ├── src/main/java/labpresta/          Controladores y App
-│   ├── modelo/                       Equipo, Usuario, Prestamo y validadores
+│   ├── modelo/                       Equipo, Usuario, Prestamo, validadores,
+│   │                                 ReporteVencidos y ControlBloqueo
 │   └── datos/                        Lectura y escritura de CSV
 ├── src/main/resources/labpresta/     Pantallas FXML y CSS
+├── src/test/java/labpresta/modelo/   ReporteVencidosTest y ControlBloqueoTest
 ├── data/                             equipos.csv, usuarios.csv, prestamos.csv
 ├── dist/                             LabPresta.jar y datos de prueba
 ├── pom.xml
@@ -115,5 +152,13 @@ Labpresta-equipo6-/
 ```
 
 ## Convención de commits
+### Sprint 1
 Cada mensaje empieza con el código de la historia, por ejemplo:
 `HU-C1: validar código repetido`
+
+### Sprint 2
+Un commit por cada paso del ciclo de TDD, con el formato `tipo(ALCANCE): descripción`:
+- `test`: solo el test nuevo, que todavía falla (paso rojo). Lleva el nombre del caso de prueba. Ejemplo: `test(HU-C4-CP01): préstamo vencido con días de atraso`
+- `feat`: el código que hace pasar ese test (paso verde). Ejemplo: `feat(HU-C4-CP01): calcular días de atraso de préstamos no devueltos`
+- `refactor`: mejora el código sin cambiar lo que hace; todos los tests siguen pasando. Ejemplo: `refactor(HU-C5): extraer constantes de tardías y días de bloqueo`
+- `fix`, `build` y `chore`: correcciones, configuración del proyecto, README, datos de prueba y `.jar`. Ejemplo: `build(GEN): agregar JUnit 5 y carpeta de tests`
