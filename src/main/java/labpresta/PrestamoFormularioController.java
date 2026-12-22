@@ -37,7 +37,7 @@ public class PrestamoFormularioController {
 
     @FXML
     private void initialize() {
-     
+
         dpFecha.setValue(LocalDate.now());
         dpFecha.setConverter(new StringConverter<LocalDate>() {
             @Override
@@ -56,7 +56,7 @@ public class PrestamoFormularioController {
         });
     }
 
-   
+
     private void refrescarListas() {
         cmbUsuario.getItems().setAll(usuarios);
         cmbEquipo.getItems().setAll(equipos);
@@ -68,13 +68,28 @@ public class PrestamoFormularioController {
         Usuario usuario = cmbUsuario.getValue();
         Equipo equipo = cmbEquipo.getValue();
         LocalDate fecha = dpFecha.getConverter().fromString(dpFecha.getEditor().getText());
-        
+
+        // Avisos de datos que faltan: color normal
+        if (usuario == null) {
+            mostrarAviso("Seleccione el usuario.");
+            return;
+        }
+        if (equipo == null) {
+            mostrarAviso("Seleccione un equipo.");
+            return;
+        }
+        if (fecha == null) {
+            mostrarAviso("Ingrese una fecha válida (dd/MM/yyyy).");
+            return;
+        }
+
         PrestamoCSV archivo = new PrestamoCSV();
         List<Prestamo> prestamos = archivo.cargar();
 
+        // Rechazos por reglas del negocio (equipo no disponible o usuario bloqueado): en rojo
         String error = ValidadorPrestamo.validarPrestamo(usuario, equipo, fecha, prestamos);
         if (error != null) {
-            lblMensaje.setText(error);
+            mostrarError(error + " El préstamo no se registró.");
             return;
         }
 
@@ -82,7 +97,7 @@ public class PrestamoFormularioController {
         prestamos.add(new Prestamo(equipo.getCodigo(), usuario.getCedula(), fecha, limite));
 
         if (!archivo.guardar(prestamos)) {
-            lblMensaje.setText("No se pudo guardar prestamos.csv");
+            mostrarError("No se pudo guardar prestamos.csv. El préstamo no se registró.");
             return;
         }
 
@@ -90,7 +105,7 @@ public class PrestamoFormularioController {
         try {
             ArchivoEquipos.guardar(equipos);
         } catch (IOException e) {
-            lblMensaje.setText("Préstamo guardado, pero no se pudo actualizar equipos.csv");
+            mostrarAviso("Préstamo guardado, pero no se pudo actualizar equipos.csv.");
             return;
         }
 
@@ -98,6 +113,18 @@ public class PrestamoFormularioController {
         cmbUsuario.setValue(null);
         cmbEquipo.setValue(null);
 
-        lblMensaje.setText("Préstamo registrado. Fecha límite: " + FORMATO.format(limite));
+        mostrarAviso("Préstamo registrado. Fecha límite: " + FORMATO.format(limite));
+    }
+
+    // HU-C3 · Mensaje en rojo cuando el préstamo no se registra
+    private void mostrarError(String texto) {
+        lblMensaje.setStyle("-fx-text-fill: #c62828; -fx-font-weight: bold;");
+        lblMensaje.setText(texto);
+    }
+
+    // Mensaje en color normal
+    private void mostrarAviso(String texto) {
+        lblMensaje.setStyle("");
+        lblMensaje.setText(texto);
     }
 }
