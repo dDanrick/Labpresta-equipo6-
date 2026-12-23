@@ -6,7 +6,7 @@
 
 **Repositorio:** https://github.com/dDanrick/Labpresta-equipo6-
 
-**Tablero de Trello:** https://trello.com/invite/b/6aff97bab309f1902bddacc1/ATTIdc84f10527a069fbb3cc73dc34173f110E83F90A/lebpresta
+**Tablero de Trello:** https://trello.com/b/Lo66XEYC/labprestasprint2
 
 ## Descripción
 LabPresta es una aplicación de escritorio en Java que reemplaza la hoja de papel con la que la Lcda. Torres controla el laboratorio de computación. Permite registrar los equipos (laptops, proyectores, kits de Arduino) y a los usuarios (estudiantes y docentes), prestar y recibir equipos, saber en todo momento dónde está cada uno, ver los préstamos vencidos y bloquear a quienes se atrasan seguido.
